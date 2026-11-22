@@ -5,7 +5,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 
 /**
- * Сущность, позволяющее осуществить связь M:N между записями и тегами
+ * Промежуточная сущность, позволяющее осуществить связь M:N между записями и тегами
  */
 @Entity (
     tableName = "entry_tag_ref", //название таблицы

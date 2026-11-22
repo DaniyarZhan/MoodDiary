@@ -2,6 +2,7 @@ package com.example.mooddiary
 
 import android.os.Bundle
 import android.view.View
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mooddiary.ui.authandreg.AuthorizeActivity
 import com.example.mooddiary.ui.authandreg.RegisterActivity
@@ -11,6 +12,7 @@ import com.example.mooddiary.utils.MediaPlay
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         setupMedia()
     }
