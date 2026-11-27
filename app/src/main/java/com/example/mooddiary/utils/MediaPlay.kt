@@ -13,6 +13,7 @@ object MediaPlay {
 
     /**
      * Метод для инициализации медиаплеера
+     * @param context Контекст, где должно включаться
      */
     fun init(context: Context) {
         if (player == null) {

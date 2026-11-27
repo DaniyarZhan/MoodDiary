@@ -6,6 +6,8 @@ import androidx.room.Relation
 
 /**
  * Класс для связи тегированных записей с библиотекой Room
+ * @param entry Запись
+ * @param tags Список тегов, связанных с записью
  */
 data class EntryWithTags (
     /**
@@ -13,7 +15,7 @@ data class EntryWithTags (
      */
     @Embedded val entry: MoodEntry,
     /**
-     * @Relation связывает данные в Room по столбцам
+     * Relation связывает данные в Room по столбцам
      * parentColumn = "id" — по какому полю искать в MoodEntry
      * entityColumn = "id" — по какому полю искать в Tag
      *

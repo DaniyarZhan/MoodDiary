@@ -5,6 +5,9 @@ import androidx.room.PrimaryKey
 
 /**
  * Сущность БД, работающая с тегами
+ * @param id Идентификатор тега
+ * @param name Название тега
+ * @param color Цвет тега в виде 16-го формата
  */
 @Entity(tableName = "tags")
 data class Tag(

@@ -4,7 +4,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.example.mooddiary.data.local.converter.LocalDateConverter
-import com.example.mooddiary.data.local.dao.MoodEntryDao
+import com.example.mooddiary.data.local.dao.IMoodEntryDao
 import com.example.mooddiary.data.local.entity.EntryTagReference
 import com.example.mooddiary.data.local.entity.MoodEntry
 import com.example.mooddiary.data.local.entity.Tag
@@ -12,7 +12,7 @@ import com.example.mooddiary.data.local.entity.Tag
 /**
  * База данных, нужен для объединения Dao, Entities и Converters,
  * Version = 1 (обновление происходит изменением версии инкрементно)
- * @TypeConverters нужен для классов с конвертерами, иначе Room не преобразует данные
+ * TypeConverters нужен для классов с конвертерами, иначе Room не преобразует данные
  */
 @Database(
     entities = [MoodEntry::class, Tag::class, EntryTagReference::class],
@@ -21,5 +21,5 @@ import com.example.mooddiary.data.local.entity.Tag
 )
 @TypeConverters(LocalDateConverter::class)
 abstract class MoodDatabase : RoomDatabase() {
-    abstract fun moodEntryDao(): MoodEntryDao
+    abstract fun moodEntryDao(): IMoodEntryDao
 }

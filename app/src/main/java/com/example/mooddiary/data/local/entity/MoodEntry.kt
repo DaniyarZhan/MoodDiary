@@ -5,6 +5,15 @@ import java.time.LocalDate
 
 /**
  * Сущность БД, работающая с записями настроения
+ * @param id Идентификатор записи
+ * @param userId Идентификатор пользователя, создавшего запись
+ * @param date Дата записи, к которой приурочена
+ * @param moodLevel Уровень настроения (будет сделан позже)
+ * @param emoji Эмодзи
+ * @param note Текст записи
+ * @param createdAt Дата создания
+ * @param updatedAt Дата обновления
+ * @param isSynced Флажок, нужный для определения нахождения в удаленной БД
  */
 @Entity(tableName = "mood_entries")
 data class MoodEntry (

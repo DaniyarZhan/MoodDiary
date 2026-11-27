@@ -6,13 +6,13 @@ import android.content.Intent
 
 /**
  * Обьект, созданный для обработки Intent
- * @param context для передачи, из какой активности запускать
- * @param activityClass для передачи, в какую активность переходить
  */
 object IntentActivities {
 
     /**
      * Метод для обработки обычных Intent переменных
+     * @param context для передачи, из какой активности запускать
+     * @param activityClass для передачи, в какую активность переходить
      */
     fun intentHelper(context: Context, activityClass: Class<out Activity>) {
         val intent = Intent(context, activityClass)
