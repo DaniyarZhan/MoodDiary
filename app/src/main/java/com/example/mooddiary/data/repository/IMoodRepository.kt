@@ -13,7 +13,7 @@ interface IMoodRepository {
      * Получить записи за период.
      * @param startDate начало периода
      * @param endDate конец периода
-     * @return Flow<List<MoodEntry>> - UI обновляться будет автоматически
+     * @return UI обновляться будет автоматически
      */
     fun getEntriesForPeriod(startDate: LocalDate, endDate: LocalDate): Flow<List<MoodEntry>>
 
@@ -25,7 +25,7 @@ interface IMoodRepository {
     suspend fun saveEntry(entry: MoodEntry): Result<Unit>
 
     /**
-     * Синхронизировать данные с Firebase
+     * Синхронизировывает данные с Firebase
      * @param userId идентификатор пользователя
      */
     suspend fun syncData(userId: String)
