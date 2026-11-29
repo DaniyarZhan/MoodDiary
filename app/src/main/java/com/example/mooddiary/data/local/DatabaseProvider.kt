@@ -5,7 +5,7 @@ import androidx.room.Room
 
 /**
  * Нужен для создания единой базы данных с помощью Room,
- * Провайдер (поставщик) базы данных.
+ * Провайдер базы данных.
  * БД создается единожды за всё время работы приложения.
  */
 object DatabaseProvider {
@@ -21,6 +21,7 @@ object DatabaseProvider {
      */
     fun getDatabase(context: Context): MoodDatabase {
         // Использование единой БД с проверкой через ?:
+        // (если null, то выполняется то, что справа)
         return INSTANCE ?: synchronized(this) {
             // Создание БД
             val instance = Room.databaseBuilder(
@@ -33,7 +34,7 @@ object DatabaseProvider {
 
             INSTANCE = instance
 
-            instance
+            instance //возвращаемое значение
         }
     }
 }
