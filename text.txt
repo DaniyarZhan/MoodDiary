@@ -1,0 +1,1 @@
+LaunchedEffect(uiState.isSuccess) Корутина, запускается один раз при изменении isSuccess 
