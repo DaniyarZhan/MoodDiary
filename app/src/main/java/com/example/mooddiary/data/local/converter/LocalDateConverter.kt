@@ -11,8 +11,8 @@ import java.time.LocalDate.ofEpochDay
 class LocalDateConverter {
     /**
      * Специальная аннотация библиотеки Room для преображения простых типов данных в сложные
-     * @param value Значение в виде Long?
-     * @return Возвращает в виде LocalDate?
+     * @param value Значение в виде Long?, то есть может быть пустым
+     * @return Возвращает в виде LocalDate?, то есть может быть пустым
      */
     @TypeConverter
     fun fromDay(value: Long?): LocalDate? {
@@ -20,8 +20,8 @@ class LocalDateConverter {
     }
     /**
      * Специальная аннотация библиотеки Room для преображения сложных типов данных в простые
-     * @param date Значение в виде LocalDate?
-     * @return Возвращает в виде Long?
+     * @param date Значение в виде LocalDate?, то есть может быть пустым
+     * @return Возвращает в виде Long?, то есть может быть пустым
      */
     @TypeConverter
     fun toDay(date: LocalDate?): Long? {

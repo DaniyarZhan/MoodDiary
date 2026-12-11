@@ -29,7 +29,7 @@ object DatabaseProvider {
                 MoodDatabase::class.java,
                 "mood_diary_database" // Название файла БД
             )
-                .fallbackToDestructiveMigration(false)
+                .fallbackToDestructiveMigration(false) //удаление только таблиц Room из схемы БД
                 .build()
 
             INSTANCE = instance

@@ -11,7 +11,7 @@ import com.example.mooddiary.data.local.entity.Tag
 
 /**
  * База данных, нужен для объединения Dao, Entities и Converters,
- * Version = 1 (обновление происходит изменением версии инкрементно)
+ * Version = 1 (обновление происходит изменением версии на другие значения)
  * TypeConverters нужен для классов с конвертерами, иначе Room не преобразует данные
  */
 @Database(
@@ -21,5 +21,8 @@ import com.example.mooddiary.data.local.entity.Tag
 )
 @TypeConverters(LocalDateConverter::class)
 abstract class MoodDatabase : RoomDatabase() {
+    /**
+     * Функция для создания DAO записи через интерфейс DAO
+     */
     abstract fun moodEntryDao(): IMoodEntryDao
 }

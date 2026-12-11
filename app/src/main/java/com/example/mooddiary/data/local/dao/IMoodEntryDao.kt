@@ -61,7 +61,7 @@ interface IMoodEntryDao {
     @Delete
     suspend fun deleteEntry(entry: MoodEntry)
 
-    //Методы для обработки данных вне FireBase
+    //==========Методы для обработки данных вне FireBase==========
 
     /**
      * @return Возвращает список записей, не отправленных в удаленную БД
@@ -76,7 +76,7 @@ interface IMoodEntryDao {
     @Query("UPDATE mood_entries SET isSynced = 1 WHERE id IN (:entryIds)")
     suspend fun markAsSynced(entryIds: List<Long>)
 
-    // Аналитические методы
+    //==========Аналитические методы==========
 
     /**
      * Возвращает среднее настроение за период
@@ -86,6 +86,4 @@ interface IMoodEntryDao {
      */
     @Query("SELECT AVG(moodLevel) FROM mood_entries WHERE date BETWEEN :startDate AND :endDate")
     fun getAverageMood(startDate: LocalDate, endDate: LocalDate): Flow<Double?>
-
-
 }

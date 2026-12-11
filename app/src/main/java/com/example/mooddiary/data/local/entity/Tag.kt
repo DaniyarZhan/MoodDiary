@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 
 /**
  * Сущность БД, работающая с тегами
- * @param id Идентификатор тега
+ * @param id Идентификатор тега, автоматическое создание
  * @param name Название тега
  * @param color Цвет тега в виде 16-го формата
  */
@@ -14,5 +14,5 @@ data class Tag(
     @PrimaryKey(true)
     val id : Long = 0,
     val name: String,
-    val color: Int? = null //hexFormat: kotlin.text.HexFormat
+    val color: Int? = null
 )

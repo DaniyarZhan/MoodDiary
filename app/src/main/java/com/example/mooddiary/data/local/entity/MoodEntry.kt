@@ -5,7 +5,7 @@ import java.time.LocalDate
 
 /**
  * Сущность БД, работающая с записями настроения
- * @param id Идентификатор записи
+ * @param id Идентификатор записи, автоматическое создание
  * @param userId Идентификатор пользователя, создавшего запись
  * @param date Дата записи, к которой приурочена
  * @param moodLevel Уровень настроения (будет сделан позже)
@@ -19,14 +19,12 @@ import java.time.LocalDate
 data class MoodEntry (
     @PrimaryKey(true)
     val id: Long = 0,
-
     val userId: String? = null,
-
-    val date: LocalDate, //дата, к которой относится запись
-    val moodLevel: Int, //уровень настроения
-    val emoji: String? = null, //эмодзи
+    val date: LocalDate,
+    val moodLevel: Int,
+    val emoji: String? = null,
     val note: String? = null,
-    val createdAt: Long = System.currentTimeMillis(), //создана
-    val updatedAt: Long = System.currentTimeMillis(), //обновлена
-    val isSynced: Boolean = false //нужен для обработки с FireBase БД
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis(),
+    val isSynced: Boolean = false
 )
