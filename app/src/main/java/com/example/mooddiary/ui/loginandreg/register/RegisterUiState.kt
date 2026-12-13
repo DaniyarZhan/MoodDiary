@@ -1,4 +1,4 @@
-package com.example.mooddiary.ui.authandreg.register
+package com.example.mooddiary.ui.loginandreg.register
 
 /**
  * Состояние экрана регистрации.

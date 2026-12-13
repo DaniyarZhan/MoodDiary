@@ -1,4 +1,4 @@
-package com.example.mooddiary.ui.authandreg.auth
+package com.example.mooddiary.ui.loginandreg.login
 
 /**
  * Состояние экрана авторизации.
@@ -6,7 +6,7 @@ package com.example.mooddiary.ui.authandreg.auth
  * @param isSuccess булева для проверки успешности запуска экрана
  * @param errorMessage ошибка, если не откроется экран
  */
-data class AuthUiState(
+data class LoginUiState(
     val isLoading: Boolean = false,
     val isSuccess: Boolean = false,
     val errorMessage: String? = null

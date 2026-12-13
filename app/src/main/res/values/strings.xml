@@ -1,18 +1,19 @@
 <resources>
     <string name="app_name">Дневник настроения</string>
 
-    <string name="write_login">Введите логин</string>
+    <string name="write_email">Введите Email</string>
     <string name="write_password">Введите пароль</string>
     <string name="write_password_repeat">Повторите пароль</string>
+    <string name="write_password_conditional">Минимум 6 символов</string>
 
-    <string name="text_authorize">Авторизация</string>
-    <string name="button_auth">Войти</string>
+
+    <string name="text_login">Авторизация</string>
+    <string name="button_login">Войти в аккаунт</string>
     <string name="other_text_in_reg">Нет аккаунта?</string>
     <string name="button_in_reg">Зарегистрироваться</string>
 
     <string name="text_register">Регистрация</string>
     <string name="button_reg">Создать аккаунт</string>
-    <string name="other_text_in_auth">Есть аккаунт?</string>
-    <string name="button_in_auth">Войти</string>
-
+    <string name="other_text_in_login">Есть аккаунт?</string>
+    <string name="button_in_login">Войти</string>
 </resources>
