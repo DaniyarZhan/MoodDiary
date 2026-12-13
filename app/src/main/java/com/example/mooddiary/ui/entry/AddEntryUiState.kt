@@ -3,13 +3,19 @@ package com.example.mooddiary.ui.entry
 import java.time.LocalDate
 
 /**
- * UiState (состояние) для экрана добавления записиЫ
+ * UiState (состояние) для экрана добавления записи
+ * @param selectedDate Выбранная дата
+ * @param moodLevel Уровень настроения (1-5)
+ * @param note Запись, может быть без текста
+ * @param isLoading Индикатор загрузки
+ * @param isSaved Флаг успешного сохранения
+ * @param errorMessage Текст ошибки, может быть пустым
  */
 data class AddEntryUiState(
-    val selectedDate: LocalDate = LocalDate.now(), //Выбранная дата
+    val selectedDate: LocalDate = LocalDate.now(),
     val moodLevel: Int = 3, // По умолчанию среднее настроение
-    val note: String = "", //Запись (может быть без текста)
-    val isLoading: Boolean = false, // Индикатор загрузки
-    val isSaved: Boolean = false,   // Флаг успешного сохранения
-    val errorMessage: String? = null // Текст ошибки
+    val note: String = "",
+    val isLoading: Boolean = false,
+    val isSaved: Boolean = false,
+    val errorMessage: String? = null
 )

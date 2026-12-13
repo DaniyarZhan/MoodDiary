@@ -1,20 +1,35 @@
-package com.example.mooddiary
+package com.example.mooddiary.ui.main
 
 import android.os.Bundle
-import android.view.View
-import androidx.activity.enableEdgeToEdge
+import android.widget.Button
+import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
-import com.example.mooddiary.ui.authandreg.AuthorizeActivity
-import com.example.mooddiary.ui.authandreg.RegisterActivity
+import com.example.mooddiary.R
+import com.example.mooddiary.ui.entry.AddEntryActivity
+import com.example.mooddiary.ui.loginandreg.login.LoginActivity
+import com.example.mooddiary.ui.loginandreg.register.RegisterActivity
 import com.example.mooddiary.utils.IntentActivities
 import com.example.mooddiary.utils.MediaPlay
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
         setupMedia()
+
+        setContent {
+            MainScreen(
+                onRegisterActivity = {
+                    onActivityRegister()
+                },
+                onLoginActivity = {
+                    onActivityLogin()
+                }
+            )
+        }
+        val btnTest = findViewById<Button>(R.id.btnTestEntry)
+        btnTest?.setOnClickListener {
+            IntentActivities.intentHelper(this, AddEntryActivity::class.java)
+        }
     }
 
     /**
@@ -53,14 +68,14 @@ class MainActivity : AppCompatActivity() {
     /**
      * Метод для перехода в активность регистрации
      */
-    fun onActivityRegister(view: View) {
-        IntentActivities.intentHelper(this,RegisterActivity::class.java)
+    fun onActivityRegister() {
+        IntentActivities.intentHelper(this, RegisterActivity::class.java)
     }
 
     /**
      * Метод для перехода в активность авторизации
      */
-    fun onActivityAuthorize(view: View) {
-        IntentActivities.intentHelper(this,AuthorizeActivity::class.java)
+    fun onActivityLogin() {
+        IntentActivities.intentHelper(this, LoginActivity::class.java)
     }
 }

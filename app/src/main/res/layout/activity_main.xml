@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".MainActivity">
+    tools:context=".ui.main.MainActivity">
 
     <TextView
         android:id="@+id/titleTextView"
@@ -42,8 +42,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
-            android:onClick="onActivityAuthorize"
-            android:text="@string/text_authorize"/>
+            android:onClick="onLoginActivity"
+            android:text="@string/text_login"/>
 
         <Button
             android:backgroundTint="#FFC107"
@@ -52,5 +52,16 @@
             android:layout_marginHorizontal="10dp"
             android:onClick="onActivityRegister"
             android:text="@string/text_register"/>
+
+        <Button
+            android:id="@+id/btnTestEntry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Тест записи"
+            android:backgroundTint="#4CAF50"
+            app:layout_constraintTop_toBottomOf="@+id/linearLayout"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            android:layout_marginTop="20dp"/>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

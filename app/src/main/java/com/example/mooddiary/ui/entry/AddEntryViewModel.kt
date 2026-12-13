@@ -4,14 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mooddiary.data.local.entity.MoodEntry
 import com.example.mooddiary.data.repository.IMoodRepository
+import com.example.mooddiary.ui.loginandreg.login.LoginUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
 /**
- * ViewModel для экрана добавления/редактирования записи.
- * @param moodRepository Репозиторий для работы с данными.
+ * ViewModel для экрана добавления записи.
+ * @param moodRepository Репозиторий для работы с записями.
  */
 class AddEntryViewModel (
     private val moodRepository: IMoodRepository
@@ -87,5 +88,9 @@ class AddEntryViewModel (
                 }
             )
         }
+    }
+
+    fun resetUiState() {
+        _uiState.value = AddEntryUiState()
     }
 }

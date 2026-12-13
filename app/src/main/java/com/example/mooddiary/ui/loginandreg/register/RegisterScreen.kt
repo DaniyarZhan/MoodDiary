@@ -15,14 +15,14 @@ import com.example.mooddiary.R
  * Экран регистрации пользователя.
  * @param viewModel Нужен для управления состоянием.
  * @param onRegisterSuccess Успех создания аккаунта
- * @param onNavigateToAuth Вызов активности авторизации
+ * @param onNavigateToLogin Вызов активности авторизации
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegisterScreen(
     viewModel: RegisterViewModel,
     onRegisterSuccess: () -> Unit,
-    onNavigateToAuth: () -> Unit
+    onNavigateToLogin: () -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
     // by remember позволяет запоминать значения даже при выходе из состояния
@@ -113,7 +113,7 @@ fun RegisterScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        TextButton(onClick = onNavigateToAuth) {
+        TextButton(onClick = onNavigateToLogin) {
             Text(stringResource(R.string.other_text_in_login))
             Text(stringResource(R.string.button_in_login))
         }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "800533677011",
+    "project_id": "mooddiary-1ceda",
+    "storage_bucket": "mooddiary-1ceda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:800533677011:android:ca49fafe2ba70b9425e526",
+        "android_client_info": {
+          "package_name": "com.example.mooddiary"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCWuKP8b4pxHSnxe__esElqZlQz8gA_zfI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
