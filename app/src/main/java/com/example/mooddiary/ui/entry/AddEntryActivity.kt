@@ -1,27 +1,29 @@
 package com.example.mooddiary.ui.entry
 
 import android.os.Bundle
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.appcompat.app.AppCompatActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.mooddiary.ui.home.HomeActivity
 import com.example.mooddiary.data.local.DatabaseProvider
 import com.example.mooddiary.data.remote.MockRemoteDataSource
 import com.example.mooddiary.data.repository.MoodRepositoryImplement
-import com.example.mooddiary.utils.IntentActivities
+import com.example.mooddiary.ui.theme.MoodDiaryTheme
 import com.example.mooddiary.utils.MediaPlay
+import com.example.mooddiary.utils.SettingsManager
 
 /**
  * Активность окна добавления записи
  */
-class AddEntryActivity : AppCompatActivity() {
+class AddEntryActivity : ComponentActivity() {
 
     /**
      * Метод для создания активности добавления записи
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         val database = DatabaseProvider.getDatabase(this)
         val remoteDataSource = MockRemoteDataSource()
@@ -36,13 +38,20 @@ class AddEntryActivity : AppCompatActivity() {
                     }
                 }
             )
-            AddEntryScreen(
-                viewModel = viewModel,
-                onNavigateBack = {
-                    IntentActivities.intentHelper(this, HomeActivity::class.java)
-                    finish()
-                }
-            )
+
+            val entryId = intent.getLongExtra("entryId", -1L)
+            if (entryId != -1L) {
+                viewModel.loadEntry(entryId)
+            }
+
+            MoodDiaryTheme {
+                AddEntryScreen(
+                    viewModel = viewModel,
+                    onNavigateBack = {
+                        finish()
+                    }
+                )
+            }
         }
     }
 
@@ -51,7 +60,8 @@ class AddEntryActivity : AppCompatActivity() {
      */
     override fun onResume() {
         super.onResume()
-        MediaPlay.start()
+        if (SettingsManager.isMusicEnabled(this))
+            MediaPlay.start()
     }
 
     /**

@@ -64,6 +64,7 @@ class AddEntryViewModel (
 
             // Создаем объект записи на основе введенных данных
             val entry = MoodEntry(
+                id = currentState.entryId ?: 0L,
                 date = currentState.selectedDate,
                 moodLevel = currentState.moodLevel,
                 note = currentState.note.ifBlank { null }, // Пустую строку сохраняем как null
@@ -90,6 +91,28 @@ class AddEntryViewModel (
         }
     }
 
+    /**
+     * Функция загрузки записи по ID
+     * @param entryId ID записи
+     */
+    fun loadEntry(entryId: Long) {
+        viewModelScope.launch {
+            // Нужен метод в репозитории: getEntryById
+            val entry = moodRepository.getEntryById(entryId)
+            entry?.let {
+                _uiState.value = _uiState.value.copy(
+                    selectedDate = it.date,
+                    moodLevel = it.moodLevel,
+                    note = it.note ?: "",
+                    entryId = it.id
+                )
+            }
+        }
+    }
+
+    /**
+     * Функция восстановления состояния UI добавления записи
+     */
     fun resetUiState() {
         _uiState.value = AddEntryUiState()
     }

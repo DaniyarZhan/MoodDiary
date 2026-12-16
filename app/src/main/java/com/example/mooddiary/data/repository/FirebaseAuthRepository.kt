@@ -60,7 +60,7 @@ class FirebaseAuthRepository (
     }
 
     /**
-     * Реализация функции получения ID пользователя (uid - user identification)
+     * Реализация функции получения ID пользователя
      */
     override fun getCurrentUserId(): String? {
         return auth.currentUser?.uid

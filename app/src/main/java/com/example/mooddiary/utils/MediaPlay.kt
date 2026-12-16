@@ -1,8 +1,10 @@
 package com.example.mooddiary.utils
 
+import android.R.attr.progress
 import android.content.Context
 import android.media.MediaPlayer
 import com.example.mooddiary.R
+import kotlin.math.log10
 
 /**
  * Объект, созданный для работы с музыкальным плеером
@@ -18,7 +20,8 @@ object MediaPlay {
     fun init(context: Context) {
         if (player == null) {
             player = MediaPlayer.create(context.applicationContext, R.raw.shade)?.apply {
-                setVolume(0.2f, 0.2f)
+                val volume = log10(1f + 9f * progress)
+                setVolume(volume, volume)
                 isLooping = true
             }
         }

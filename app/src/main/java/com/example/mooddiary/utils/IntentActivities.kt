@@ -19,4 +19,16 @@ object IntentActivities {
         context.startActivity(intent)
     }
 
+    fun intentParamHelper(context: Context, activityClass: Class<out Activity>, name: String, value: Long) {
+        val intent = Intent(context, activityClass)
+        intent.putExtra(name, value)
+        context.startActivity(intent)
+    }
+
+    fun intentLogOutHelper(context: Context, activityClass: Class<out Activity>) {
+        val intent = Intent(context, activityClass)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        context.startActivity(intent)
+    }
+
 }

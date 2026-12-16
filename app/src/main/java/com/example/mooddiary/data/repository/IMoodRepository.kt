@@ -18,6 +18,13 @@ interface IMoodRepository {
     fun getEntriesForPeriod(startDate: LocalDate, endDate: LocalDate): Flow<List<MoodEntry>>
 
     /**
+     * Получить запись по Id.
+     * @param entryId Id записи
+     * @return Возвращение записи
+     */
+    suspend fun getEntryById(entryId: Long): MoodEntry?
+
+    /**
      * Сохранить запись. Сначала сохраняет локально, потом пытается отправить в облако.
      * @param entry хранит запись
      * @return Result<Unit> - чтобы UI мог показать ошибку, если что-то пошло не так или просто завершил операцию

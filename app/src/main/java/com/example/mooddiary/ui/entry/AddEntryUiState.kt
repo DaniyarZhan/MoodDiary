@@ -10,6 +10,7 @@ import java.time.LocalDate
  * @param isLoading Индикатор загрузки
  * @param isSaved Флаг успешного сохранения
  * @param errorMessage Текст ошибки, может быть пустым
+ * @param entryId Идентификатор записи
  */
 data class AddEntryUiState(
     val selectedDate: LocalDate = LocalDate.now(),
@@ -17,5 +18,6 @@ data class AddEntryUiState(
     val note: String = "",
     val isLoading: Boolean = false,
     val isSaved: Boolean = false,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val entryId: Long? = null
 )

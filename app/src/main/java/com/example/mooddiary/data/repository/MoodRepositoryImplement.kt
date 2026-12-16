@@ -29,6 +29,10 @@ class MoodRepositoryImplement (
         return localDao.getEntriesForPeriod(startDate, endDate)
     }
 
+    override suspend fun getEntryById(entryId: Long): MoodEntry? = withContext(Dispatchers.IO) {
+        localDao.getEntryById(entryId)
+    }
+
     /**
      * Сохранить запись. Сначала сохраняет локально, потом пытается отправить в облако.
      * withContext позволяет выполнять поток функции в пространстве Dispatchers.IO

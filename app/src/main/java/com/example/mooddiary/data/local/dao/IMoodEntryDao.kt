@@ -25,6 +25,14 @@ interface IMoodEntryDao {
     suspend fun getEntryByDate(date: LocalDate): MoodEntry?
 
     /**
+     * Возвращает запись за конкретную дату
+     * @param id Идентификатор записи
+     * @return Возвращает запись или null, если за данный день нет записей
+     */
+    @Query("SELECT * FROM mood_entries WHERE id = :id LIMIT 1")
+    suspend fun getEntryById(id: Long): MoodEntry?
+
+    /**
      * Возвращает все записи за период,
      * Используется Flow, чтобы UI автоматически обновлялся при изменении данных
      * @param startDate Начало периода записей

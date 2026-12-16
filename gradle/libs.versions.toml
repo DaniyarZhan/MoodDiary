@@ -13,7 +13,7 @@ roomKtx = "2.8.5"
 activityCompose = "1.12.0"
 androidxComposeBom = "2024.09.03"
 googleGmsGoogleServices = "4.6.0"
-firebaseAuth = "25.0.0"
+firebaseAuth = "23.1.0"
 credentials = "1.6.0"
 credentialsPlayServicesAuth = "1.6.0"
 googleid = "1.2.1"
@@ -45,6 +45,6 @@ googleid = { group = "com.google.android.libraries.identity.googleid", name = "g
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-ksp = { id = "com.google.devtools.ksp", version = "2.3.4" }
+ksp = { id = "com.google.devtools.ksp", version = "2.3.12" }
 google-gms-google-services = { id = "com.google.gms.google-services", version.ref = "googleGmsGoogleServices" }
 
