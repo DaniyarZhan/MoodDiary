@@ -3,10 +3,16 @@ package com.example.mooddiary.ui.entry
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mooddiary.data.local.entity.MoodEntry
+import com.example.mooddiary.data.local.entity.Tag
+import com.example.mooddiary.data.repository.FirebaseAuthRepository
 import com.example.mooddiary.data.repository.IMoodRepository
 import com.example.mooddiary.ui.loginandreg.login.LoginUiState
+import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 
@@ -61,9 +67,10 @@ class AddEntryViewModel (
         //Запуск корутины
         viewModelScope.launch {
             val currentState = _uiState.value
-
+            val currentUid = FirebaseAuth.getInstance().currentUser?.uid
             // Создаем объект записи на основе введенных данных
             val entry = MoodEntry(
+                userId = currentUid,
                 id = currentState.entryId ?: 0L,
                 date = currentState.selectedDate,
                 moodLevel = currentState.moodLevel,
@@ -71,7 +78,7 @@ class AddEntryViewModel (
             )
 
             // Вызываем репозиторий
-            val result = moodRepository.saveEntry(entry)
+            val result = moodRepository.saveEntryWithTags(entry, currentState.selectedTagIds.toList())
 
             // Обрабатываем результат (успех или ошибка)
             result.fold(
@@ -89,6 +96,15 @@ class AddEntryViewModel (
                 }
             )
         }
+    }
+
+    val allTags: StateFlow<List<Tag>> = moodRepository.getAllTags()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun toggleTag(tagId: Long) {
+        val current = _uiState.value.selectedTagIds
+        val newSet = if (tagId in current) current - tagId else current + tagId
+        _uiState.value = _uiState.value.copy(selectedTagIds = newSet)
     }
 
     /**

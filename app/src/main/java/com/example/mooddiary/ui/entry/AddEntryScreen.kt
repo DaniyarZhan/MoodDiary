@@ -10,6 +10,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.*
+import com.example.mooddiary.data.local.entity.Tag
 import java.time.ZoneId
 import java.time.Instant
 
@@ -18,7 +19,7 @@ import java.time.Instant
  * @param viewModel Нужен для управления состоянием.
  * @param onNavigateBack Возврат в главное меню
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun AddEntryScreen(
     viewModel: AddEntryViewModel,
@@ -26,6 +27,8 @@ fun AddEntryScreen(
 ) {
     //Сохраняет состояние
     val uiState by viewModel.uiState.collectAsState()
+
+    val allTags by viewModel.allTags.collectAsState()
 
     //Сохраняет выбор показа календаря
     var showDatePicker by remember { mutableStateOf(false) }
@@ -156,9 +159,30 @@ fun AddEntryScreen(
             placeholder = { Text("Например: хорошо погулял, сделал курсовую...") } //Полупрозрачное в поле
         )
 
+        @Composable
+        fun TagChips(
+            tags: List<Tag>,
+            selectedIds: Set<Long>,
+            onToggle: (Long) -> Unit
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                tags.forEach { tag ->
+                    FilterChip(
+                        selected = tag.id in selectedIds,
+                        onClick = { onToggle(tag.id) },
+                        label = { Text(tag.name) }
+                    )
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(32.dp))
 
-        // Отображение оишбки
+        // Отображение ошибки
         if (uiState.errorMessage != null) {
             Text(
                 text = uiState.errorMessage!!,
@@ -166,6 +190,15 @@ fun AddEntryScreen(
                 modifier = Modifier.padding(bottom = 16.dp)
             )
         }
+
+        Spacer(Modifier.height(16.dp))
+        Text("Что повлияло на настроение?", fontSize = 14.sp, color = MaterialTheme.colorScheme.onBackground)
+        Spacer(Modifier.height(8.dp))
+        TagChips(
+            tags = allTags,
+            selectedIds = uiState.selectedTagIds,
+            onToggle = { viewModel.toggleTag(it) }
+        )
 
         // Кнопка сохранения
         Button(

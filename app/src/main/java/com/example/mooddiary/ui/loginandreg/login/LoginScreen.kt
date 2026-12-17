@@ -1,6 +1,7 @@
 package com.example.mooddiary.ui.loginandreg.login
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -53,7 +54,10 @@ fun LoginScreen(
             value = email,
             onValueChange = { email = it },
             label = { Text(stringResource(R.string.write_email)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -63,9 +67,14 @@ fun LoginScreen(
             value = password,
             onValueChange = { password = it },
             label = { Text(stringResource(R.string.write_password)) },
-            supportingText = { stringResource(R.string.write_password_conditional)},
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Done // кнопка "Готово" на клавиатуре
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { viewModel.login(email, password) } // запуск входа
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 

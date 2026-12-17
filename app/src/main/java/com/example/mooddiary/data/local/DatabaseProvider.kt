@@ -2,6 +2,12 @@ package com.example.mooddiary.data.local
 
 import android.content.Context
 import androidx.room.Room
+import androidx.room.RoomDatabase
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.example.mooddiary.data.local.entity.Tag
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * Нужен для создания единой базы данных с помощью Room,
@@ -30,6 +36,24 @@ object DatabaseProvider {
                 "mood_diary_database" // Название файла БД
             )
                 .fallbackToDestructiveMigration(false) //удаление только таблиц Room из схемы БД
+                .addCallback(object : RoomDatabase.Callback() {
+                    override fun onCreate(db: SupportSQLiteDatabase) {
+                        super.onCreate(db)
+                        // Заполняем предустановленные теги
+                        CoroutineScope(Dispatchers.IO).launch {
+                            val tagDao = getDatabase(context).tagDao()
+                            tagDao.insertTags(
+                                listOf(
+                                    Tag(name = "Работа"),
+                                    Tag(name = "Спорт"),
+                                    Tag(name = "Семья"),
+                                    Tag(name = "Отдых"),
+                                    Tag(name = "Учёба")
+                                )
+                            )
+                        }
+                    }
+                })
                 .build()
 
             INSTANCE = instance
@@ -37,4 +61,6 @@ object DatabaseProvider {
             instance //возвращаемое значение
         }
     }
+
+
 }

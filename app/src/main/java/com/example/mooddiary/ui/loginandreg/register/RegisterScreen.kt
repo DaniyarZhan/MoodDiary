@@ -1,6 +1,7 @@
 package com.example.mooddiary.ui.loginandreg.register
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -58,7 +59,10 @@ fun RegisterScreen(
             onValueChange = { email = it },
             label = { Text(stringResource(R.string.write_email)) },
             //добавляет доп функции при разных значениях KeyboardType
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Email,
+                imeAction = ImeAction.Next
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -70,7 +74,13 @@ fun RegisterScreen(
             label = { Text(stringResource(R.string.write_password)) },
             supportingText = { Text(stringResource(R.string.write_password_conditional))},
             visualTransformation = PasswordVisualTransformation(),//Трансформация пароля в точки (зашифровка на экране)
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { viewModel.register(email, password, confirmPassword) }
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -81,7 +91,13 @@ fun RegisterScreen(
             onValueChange = { confirmPassword = it },
             label = { Text(stringResource(R.string.write_password_repeat)) },
             visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Password,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(
+                onDone = { viewModel.register(email, password, confirmPassword) }
+            ),
             modifier = Modifier.fillMaxWidth()
         )
 

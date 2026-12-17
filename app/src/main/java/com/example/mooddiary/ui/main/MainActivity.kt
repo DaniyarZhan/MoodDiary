@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.example.mooddiary.ui.loginandreg.login.LoginActivity
 import com.example.mooddiary.ui.loginandreg.register.RegisterActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
+import com.example.mooddiary.utils.AuthUtils
 import com.example.mooddiary.utils.IntentActivities
 import com.example.mooddiary.utils.MediaPlay
 import com.example.mooddiary.utils.SettingsManager
@@ -35,7 +36,9 @@ class MainActivity : ComponentActivity() {
      */
     private fun setupMedia() {
         MediaPlay.init(this)
-        MediaPlay.start()
+        val userId = AuthUtils.currentUserId()
+        if (SettingsManager.isMusicEnabled(this, userId))
+            MediaPlay.start()
     }
 
     /**
@@ -43,7 +46,8 @@ class MainActivity : ComponentActivity() {
      */
     override fun onResume() {
         super.onResume()
-        if (SettingsManager.isMusicEnabled(this))
+        val userId = AuthUtils.currentUserId()
+        if (SettingsManager.isMusicEnabled(this, userId))
             MediaPlay.start()
     }
 

@@ -10,6 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mooddiary.data.repository.FirebaseAuthRepository
 import com.example.mooddiary.ui.loginandreg.login.LoginActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
+import com.example.mooddiary.utils.AuthUtils
 import com.example.mooddiary.utils.IntentActivities
 import com.example.mooddiary.utils.MediaPlay
 import com.example.mooddiary.utils.SettingsManager
@@ -57,7 +58,8 @@ class RegisterActivity : ComponentActivity() {
      */
     override fun onResume() {
         super.onResume()
-        if (SettingsManager.isMusicEnabled(this))
+        val userId = AuthUtils.currentUserId()
+        if (SettingsManager.isMusicEnabled(this, userId))
             MediaPlay.start()
     }
 

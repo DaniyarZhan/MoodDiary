@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 fun HomeScreen(
     onAddEntry: () -> Unit,
     onViewEntries: () -> Unit,
+    onAnalytics: () -> Unit,
     onSettings: () -> Unit
 ) {
     Column(
@@ -50,6 +51,12 @@ fun HomeScreen(
             title = "Мои записи",
             subtitle = "История настроения",
             onClick = onViewEntries
+        )
+        Spacer(Modifier.height(12.dp))
+        HomeCard(
+            title = "Аналитика",
+            subtitle = "Среднее настроение и распределение записей",
+            onClick = onAnalytics
         )
         Spacer(Modifier.height(12.dp))
         HomeCard(

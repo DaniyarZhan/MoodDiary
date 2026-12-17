@@ -5,6 +5,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import com.example.mooddiary.data.local.converter.LocalDateConverter
 import com.example.mooddiary.data.local.dao.IMoodEntryDao
+import com.example.mooddiary.data.local.dao.ITagDao
 import com.example.mooddiary.data.local.entity.EntryTagReference
 import com.example.mooddiary.data.local.entity.MoodEntry
 import com.example.mooddiary.data.local.entity.Tag
@@ -25,4 +26,9 @@ abstract class MoodDatabase : RoomDatabase() {
      * Функция для создания DAO записи через интерфейс DAO
      */
     abstract fun moodEntryDao(): IMoodEntryDao
+
+    /**
+     * Функция для создания DAO тега через интерфейс DAO
+     */
+    abstract fun tagDao(): ITagDao
 }

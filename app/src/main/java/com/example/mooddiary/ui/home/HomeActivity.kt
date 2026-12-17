@@ -4,10 +4,12 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.example.mooddiary.ui.analytics.AnalyticsActivity
 import com.example.mooddiary.ui.entry.AddEntryActivity
 import com.example.mooddiary.ui.list.EntryListActivity
 import com.example.mooddiary.ui.settings.SettingsActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
+import com.example.mooddiary.utils.AuthUtils
 import com.example.mooddiary.utils.IntentActivities
 import com.example.mooddiary.utils.MediaPlay
 import com.example.mooddiary.utils.SettingsManager
@@ -32,6 +34,9 @@ class HomeActivity : ComponentActivity() {
                     onViewEntries = {
                         IntentActivities.intentHelper(this, EntryListActivity::class.java)
                     },
+                    onAnalytics = {
+                        IntentActivities.intentHelper(this, AnalyticsActivity::class.java)
+                    },
                     onSettings = {
                         IntentActivities.intentHelper(this, SettingsActivity::class.java)
                     }
@@ -45,7 +50,8 @@ class HomeActivity : ComponentActivity() {
      */
     override fun onResume() {
         super.onResume()
-        if (SettingsManager.isMusicEnabled(this))
+        val userId = AuthUtils.currentUserId()
+        if (SettingsManager.isMusicEnabled(this, userId))
             MediaPlay.start()
     }
 

@@ -12,6 +12,7 @@ import com.example.mooddiary.data.remote.MockRemoteDataSource
 import com.example.mooddiary.data.repository.MoodRepositoryImplement
 import com.example.mooddiary.ui.entry.AddEntryActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
+import com.example.mooddiary.utils.AuthUtils
 import com.example.mooddiary.utils.IntentActivities
 import com.example.mooddiary.utils.MediaPlay
 import com.example.mooddiary.utils.SettingsManager
@@ -28,7 +29,12 @@ class EntryListActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val database = DatabaseProvider.getDatabase(this)
-        val repository = MoodRepositoryImplement(database.moodEntryDao(), MockRemoteDataSource())
+        val remoteDataSource = MockRemoteDataSource()
+        val repository = MoodRepositoryImplement(
+            database.tagDao(),
+            database.moodEntryDao(),
+            remoteDataSource
+        )
 
         setContent {
             val viewModel : EntryListViewModel = viewModel(
@@ -59,7 +65,8 @@ class EntryListActivity : ComponentActivity() {
      */
     override fun onResume() {
         super.onResume()
-        if (SettingsManager.isMusicEnabled(this))
+        val userId = AuthUtils.currentUserId()
+        if (SettingsManager.isMusicEnabled(this, userId))
             MediaPlay.start()
     }
 
