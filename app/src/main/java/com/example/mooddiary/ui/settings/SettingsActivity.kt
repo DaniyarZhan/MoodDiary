@@ -16,7 +16,13 @@ import com.example.mooddiary.utils.IntentActivities
 import com.example.mooddiary.utils.MediaPlay
 import com.example.mooddiary.utils.SettingsManager
 
+/**
+ * Активность окна настроек
+ */
 class SettingsActivity : ComponentActivity() {
+    /**
+     * Метод для создания активности окна настроек
+     */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -25,20 +31,22 @@ class SettingsActivity : ComponentActivity() {
         setContent {
             var musicEnabled by remember { mutableStateOf(initialMusicEnabled) }
 
-            SettingsScreen(
-                musicEnabled = musicEnabled,
-                onMusicEnabledChange = { enabled ->
-                    musicEnabled = enabled
-                    SettingsManager.setMusicEnabled(this, userId, enabled)
-                    if (enabled) MediaPlay.start() else MediaPlay.pause()
-                },
-                onLogout = {
-                    FirebaseAuthRepository().logout()
-                    IntentActivities.intentLogOutHelper(this, MainActivity::class.java)
-                    finish()
-                },
-                onBack = { finish() }
-            )
+            MoodDiaryTheme {
+                SettingsScreen(
+                    musicEnabled = musicEnabled,
+                    onMusicEnabledChange = { enabled ->
+                        musicEnabled = enabled
+                        SettingsManager.setMusicEnabled(this, userId, enabled)
+                        if (enabled) MediaPlay.start() else MediaPlay.pause()
+                    },
+                    onLogout = {
+                        FirebaseAuthRepository().logout()
+                        IntentActivities.intentLogOutHelper(this, MainActivity::class.java)
+                        finish()
+                    },
+                    onBack = { finish() }
+                )
+            }
         }
     }
 

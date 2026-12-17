@@ -3,12 +3,14 @@ package com.example.mooddiary.ui.analytics
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mooddiary.data.local.DatabaseProvider
 import com.example.mooddiary.data.remote.MockRemoteDataSource
 import com.example.mooddiary.data.repository.MoodRepositoryImplement
+import com.example.mooddiary.ui.theme.MoodDiaryTheme
 import com.example.mooddiary.utils.AuthUtils
 import com.example.mooddiary.utils.MediaPlay
 import com.example.mooddiary.utils.SettingsManager
@@ -23,6 +25,7 @@ class AnalyticsActivity : ComponentActivity() {
      */
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
 
         val database = DatabaseProvider.getDatabase(this)
         val repository = MoodRepositoryImplement(
@@ -40,7 +43,9 @@ class AnalyticsActivity : ComponentActivity() {
                     }
                 }
             )
-            AnalyticsScreen(viewModel = vm, onBack = { finish() })
+            MoodDiaryTheme {
+                AnalyticsScreen(viewModel = vm, onBack = { finish() })
+            }
         }
     }
 

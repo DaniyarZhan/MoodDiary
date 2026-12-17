@@ -55,7 +55,7 @@ fun AnalyticsScreen(
                 Text("Среднее настроение", fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f))
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = if (average != null) String.format("%.1f / 5.1f", average) else "Нет данных",
+                    text = if (average != null) String.format("%.1f / 5,0", average) else "Нет данных",
                     fontSize = 32.sp,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.primary
