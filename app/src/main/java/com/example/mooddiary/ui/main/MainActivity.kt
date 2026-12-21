@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.mooddiary.ui.loginandreg.login.LoginActivity
 import com.example.mooddiary.ui.loginandreg.register.RegisterActivity
+import com.example.mooddiary.ui.project.ProjectActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
 import com.example.mooddiary.utils.AuthUtils
 import com.example.mooddiary.utils.IntentActivities
@@ -25,6 +26,9 @@ class MainActivity : ComponentActivity() {
                     },
                     onLoginActivity = {
                         onActivityLogin()
+                    },
+                    onProjectActivity = {
+                        onActivityProject()
                     }
                 )
             }
@@ -80,5 +84,12 @@ class MainActivity : ComponentActivity() {
      */
     fun onActivityLogin() {
         IntentActivities.intentHelper(this, LoginActivity::class.java)
+    }
+
+    /**
+     * Метод для перехода в активность регистрации
+     */
+    fun onActivityProject() {
+        IntentActivities.intentHelper(this, ProjectActivity::class.java)
     }
 }

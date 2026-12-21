@@ -54,6 +54,11 @@
             android:name=".ui.analytics.AnalyticsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize"/>
+
+        <activity
+            android:name=".ui.project.ProjectActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

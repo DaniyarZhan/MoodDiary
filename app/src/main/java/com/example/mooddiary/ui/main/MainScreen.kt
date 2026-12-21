@@ -17,6 +17,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,16 +28,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.mooddiary.R
+import com.example.mooddiary.ui.project.ProjectActivity
 
 /**
  * Экран входа в приложении
  * @param onRegisterActivity Событие перехода на активность регистрации
  * @param onLoginActivity Событие перехода на активность авторизации
+ * @param onProjectActivity Событие перехода на активность информации о курсовом проекте
  */
 @Composable
 fun MainScreen(
     onRegisterActivity: () -> Unit,
-    onLoginActivity: () -> Unit
+    onLoginActivity: () -> Unit,
+    onProjectActivity: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -90,6 +94,9 @@ fun MainScreen(
                 .padding(bottom = 48.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            TextButton(onClick = onProjectActivity) {
+                Text("О проекте")
+            }
             Button(
                 onClick = onRegisterActivity,
                 modifier = Modifier.fillMaxWidth().height(56.dp),
