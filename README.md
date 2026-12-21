@@ -3,7 +3,7 @@
 **Релиз v1.0**
 
 ## Установка
-1. Скачайте `app/release/MoodDiary-v1.0-release.apk`.
+1. Скачайте [MoodDiary-v1.0-release.apk](app/release/MoodDiary-v1.0-release.apk).
 2. Разрешите установку из неизвестных источников.
 3. Установите APK.
 
