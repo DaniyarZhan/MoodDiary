@@ -6,10 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.example.mooddiary.ui.main.MainActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
-import com.example.mooddiary.utils.AuthUtils
-import com.example.mooddiary.utils.IntentActivities
-import com.example.mooddiary.utils.MediaPlay
-import com.example.mooddiary.utils.SettingsManager
+import com.example.mooddiary.utils.*
 
 class ProjectActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

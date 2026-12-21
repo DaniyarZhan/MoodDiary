@@ -10,9 +10,7 @@ import com.example.mooddiary.data.local.DatabaseProvider
 import com.example.mooddiary.data.remote.MockRemoteDataSource
 import com.example.mooddiary.data.repository.MoodRepositoryImplement
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
-import com.example.mooddiary.utils.AuthUtils
-import com.example.mooddiary.utils.MediaPlay
-import com.example.mooddiary.utils.SettingsManager
+import com.example.mooddiary.utils.*
 
 /**
  * Активность окна добавления записи

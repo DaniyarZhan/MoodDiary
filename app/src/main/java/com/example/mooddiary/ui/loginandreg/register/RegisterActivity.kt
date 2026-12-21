@@ -10,10 +10,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mooddiary.data.repository.FirebaseAuthRepository
 import com.example.mooddiary.ui.loginandreg.login.LoginActivity
 import com.example.mooddiary.ui.theme.MoodDiaryTheme
-import com.example.mooddiary.utils.AuthUtils
-import com.example.mooddiary.utils.IntentActivities
-import com.example.mooddiary.utils.MediaPlay
-import com.example.mooddiary.utils.SettingsManager
+import com.example.mooddiary.utils.*
 
 /**
  * Активность регистрационного окна
