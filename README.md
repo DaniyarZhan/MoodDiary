@@ -20,4 +20,3 @@ Kotlin, Jetpack Compose, Room, Firebase Auth, Coroutines/Flow.
 
 ## Тестирование
 Юнит-тесты: `./gradlew testDebugUnitTest`
-Инструментальные: `./gradlew connectedDebugAndroidTest`
